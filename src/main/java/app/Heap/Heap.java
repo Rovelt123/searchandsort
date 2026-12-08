@@ -3,12 +3,20 @@ package app.Heap;
 import app.Counter;
 import app.Data;
 import app.Entity;
+import app.SortStrategy;
 
 import java.util.ArrayList;
 
-public class Heap {
+public class Heap implements SortStrategy {
 
     static Counter counter = new Counter();
+
+    @Override
+    public void sort(ArrayList<Entity> list) {
+        runSort(list, true);
+    }
+
+    // ________________________________________________________
 
     public static void main(String[] args) {
 

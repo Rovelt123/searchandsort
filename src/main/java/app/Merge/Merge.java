@@ -4,12 +4,20 @@ package app.Merge;
 import app.Counter;
 import app.Data;
 import app.Entity;
+import app.SortStrategy;
 
 import java.util.ArrayList;
 
-public class Merge {
+public class Merge implements SortStrategy {
 
     static Counter counter = new Counter();
+
+    @Override
+    public void sort(ArrayList<Entity> list) {
+        runSort(list);
+    }
+
+    // ________________________________________________________
 
     public static void main(String[] args) {
 

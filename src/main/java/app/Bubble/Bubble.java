@@ -3,10 +3,18 @@ package app.Bubble;
 import app.Counter;
 import app.Data;
 import app.Entity;
+import app.SortStrategy;
 
 import java.util.ArrayList;
 
-public class Bubble {
+public class Bubble implements SortStrategy {
+
+    @Override
+    public void sort(ArrayList<Entity> list) {
+        bubbleSort(list);
+    }
+
+    // ________________________________________________________
 
     public static void main(String[] args) {
         ArrayList<Entity> random = Data.getRandomList();

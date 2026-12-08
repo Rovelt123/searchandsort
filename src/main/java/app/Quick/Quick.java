@@ -4,20 +4,28 @@ package app.Quick;
 import app.Counter;
 import app.Data;
 import app.Entity;
+import app.SortStrategy;
 
 import java.util.ArrayList;
 
-public class Quick {
+public class Quick implements SortStrategy {
 
     static Counter counter = new Counter();
 
     enum PivotStrategy {LAST_ELEMENT, MEDIAN_OF_THREE}
 
+    @Override
+    public void sort(ArrayList<Entity> list) {
+        runSort("QUICK SORT", list, PivotStrategy.LAST_ELEMENT, true);
+    }
+
+    // ________________________________________________________
+
     public static void main(String[] args) {
 
         runSort("RANDOM", Data.getRandomList(), PivotStrategy.LAST_ELEMENT, true);
 
-        runSort("ALREADY SORTED", Data.getSortedList(), PivotStrategy.LAST_ELEMENT, true);
+        /*runSort("ALREADY SORTED", Data.getSortedList(), PivotStrategy.LAST_ELEMENT, true);
 
         runSort("REVERSE SORTED", Data.getReverseSortedList(), PivotStrategy.LAST_ELEMENT, true);
 
@@ -25,7 +33,7 @@ public class Quick {
 
         runSort("1000 ELEMENTS - LAST ELEMENT", Data.getLargeSortedList(1000), PivotStrategy.LAST_ELEMENT, false);
 
-        runSort("1000 ELEMENTS - MEDIAN OF THREE", Data.getLargeSortedList(1000), PivotStrategy.MEDIAN_OF_THREE, false);
+        runSort("1000 ELEMENTS - MEDIAN OF THREE", Data.getLargeSortedList(1000), PivotStrategy.MEDIAN_OF_THREE, false);*/
 
     }
 
