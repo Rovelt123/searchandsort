@@ -18,16 +18,16 @@ public class Counter {
 
     // ________________________________________________________
 
-    public void swap(ArrayList<Entity> list, int first, int second) {
+    public void swap(ArrayList<Entity> list, int firstIndex, int secondIndex) {
 
-        if (first == second) {
+        if (firstIndex == secondIndex) {
             return;
         }
 
-        Entity temp = list.get(first);
+        Entity firstEntity = list.get(firstIndex);
 
-        list.set(first, list.get(second));
-        list.set(second, temp);
+        list.set(firstIndex, list.get(secondIndex));
+        list.set(secondIndex, firstEntity);
 
         swaps++;
     }

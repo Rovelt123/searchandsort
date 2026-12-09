@@ -98,11 +98,11 @@ public class Quick implements SortStrategy {
             System.out.println("\n" + indent + "Pivot: " + pivot.getName() + " (" + pivot.getPrice() + ")");
         }
 
-        int i = low - 1;
+        int lastSmallerIndex = low - 1;
 
-        for (int j = low; j < high; j++) {
+        for (int currentIndex = low; currentIndex < high; currentIndex++) {
 
-            Entity current = list.get(j);
+            Entity current = list.get(currentIndex);
 
             if (visualize) {
                 System.out.println(indent + "Comparing: " + current.getName() + " (" + current.getPrice() + ") with pivot " + pivot.getPrice());
@@ -110,19 +110,19 @@ public class Quick implements SortStrategy {
 
             if (counter.compare(current, pivot) <= 0) {
 
-                i++;
+                lastSmallerIndex++;
 
                 if (visualize) {
                     System.out.println(indent + current.getName() + " is smaller than or equal to pivot.");
                 }
 
-                counter.swap(list, i, j);
+                counter.swap(list, lastSmallerIndex, currentIndex);
             }
         }
 
-        counter.swap(list, i + 1, high);
+        counter.swap(list, lastSmallerIndex + 1, high);
 
-        int pivotFinalPosition = i + 1;
+        int pivotFinalPosition = lastSmallerIndex + 1;
 
         if (visualize) {
             System.out.println(indent + "Pivot final position: " + pivotFinalPosition);
@@ -140,17 +140,17 @@ public class Quick implements SortStrategy {
 
         int middle = low + (high - low) / 2;
 
-        Entity first = list.get(low);
-        Entity mid = list.get(middle);
-        Entity last = list.get(high);
+        Entity firstEntity = list.get(low);
+        Entity middleEntity = list.get(middle);
+        Entity lastEntity = list.get(high);
 
-        if (counter.compare(first, mid) <= 0) {
+        if (counter.compare(firstEntity, middleEntity) <= 0) {
 
-            if (counter.compare(mid, last) <= 0) {
+            if (counter.compare(middleEntity, lastEntity) <= 0) {
                 return middle;
             }
 
-            if (counter.compare(first, last) <= 0) {
+            if (counter.compare(firstEntity, lastEntity) <= 0) {
                 return high;
             }
 
@@ -158,11 +158,11 @@ public class Quick implements SortStrategy {
 
         } else {
 
-            if (counter.compare(first, last) <= 0) {
+            if (counter.compare(firstEntity, lastEntity) <= 0) {
                 return low;
             }
 
-            if (counter.compare(mid, last) <= 0) {
+            if (counter.compare(middleEntity, lastEntity) <= 0) {
                 return high;
             }
 

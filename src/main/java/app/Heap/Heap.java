@@ -54,75 +54,75 @@ public class Heap implements SortStrategy {
 
     public static void heapSort(ArrayList<Entity> list, boolean visualize) {
 
-        int n = list.size();
+        int listSize = list.size();
 
         if (visualize) {
             System.out.println("\n--- PHASE 1: Build max-heap ---");
         }
 
-        for (int i = n / 2 - 1; i >= 0; i--) {
-            siftDown(list, i, n, visualize);
+        for (int parentIndex = listSize / 2 - 1; parentIndex >= 0; parentIndex--) {
+            siftDown(list, parentIndex, listSize, visualize);
         }
 
         if (visualize) {
             System.out.println("\nMax-heap is built (the root is the largest):");
-            printTree(list, n);
+            printTree(list, listSize);
         }
 
         if (visualize) {
             System.out.println("\n--- PHASE 2: Swap root with last and restore heap ---");
         }
 
-        for (int end = n - 1; end > 0; end--) {
+        for (int lastHeapIndex = listSize - 1; lastHeapIndex > 0; lastHeapIndex--) {
 
             if (visualize) {
                 System.out.println("\nRoot " + describe(list.get(0)) + " is swapped with the last element in the heap "
-                    + describe(list.get(end)) + " and is now in its final position (index " + end + ")");
+                    + describe(list.get(lastHeapIndex)) + " and is now in its final position (index " + lastHeapIndex + ")");
             }
 
-            counter.swap(list, 0, end);
+            counter.swap(list, 0, lastHeapIndex);
 
-            siftDown(list, 0, end, visualize);
+            siftDown(list, 0, lastHeapIndex, visualize);
 
             if (visualize) {
-                printTree(list, end);
+                printTree(list, lastHeapIndex);
             }
         }
     }
 
     // ________________________________________________________
 
-    private static void siftDown(ArrayList<Entity> list, int i, int size, boolean visualize) {
+    private static void siftDown(ArrayList<Entity> list, int currentIndex, int heapSize, boolean visualize) {
 
         while (true) {
 
-            int left = 2 * i + 1;
-            int right = 2 * i + 2;
-            int largest = i;
+            int leftChild = 2 * currentIndex + 1;
+            int rightChild = 2 * currentIndex + 2;
+            int largest = currentIndex;
 
-            if (left < size) {
-                if (counter.compare(list.get(left), list.get(largest)) > 0) {
-                    largest = left;
+            if (leftChild < heapSize) {
+                if (counter.compare(list.get(leftChild), list.get(largest)) > 0) {
+                    largest = leftChild;
                 }
             }
 
-            if (right < size) {
-                if (counter.compare(list.get(right), list.get(largest)) > 0) {
-                    largest = right;
+            if (rightChild < heapSize) {
+                if (counter.compare(list.get(rightChild), list.get(largest)) > 0) {
+                    largest = rightChild;
                 }
             }
 
-            if (largest == i) {
+            if (largest == currentIndex) {
                 return;
             }
 
             if (visualize) {
-                System.out.println("  " + describe(list.get(i)) + " is smaller than its largest child "
+                System.out.println("  " + describe(list.get(currentIndex)) + " is smaller than its largest child "
                     + describe(list.get(largest)) + " and moves one level down");
             }
 
-            counter.swap(list, i, largest);
-            i = largest;
+            counter.swap(list, currentIndex, largest);
+            currentIndex = largest;
         }
     }
 
@@ -140,8 +140,8 @@ public class Heap implements SortStrategy {
 
             StringBuilder line = new StringBuilder("  Level " + level + ": ");
 
-            for (int i = levelStart; i < levelStart + levelSize && i < heapSize; i++) {
-                line.append(describe(list.get(i))).append("  ");
+            for (int index = levelStart; index < levelStart + levelSize && index < heapSize; index++) {
+                line.append(describe(list.get(index))).append("  ");
             }
 
             System.out.println(line);
@@ -152,22 +152,22 @@ public class Heap implements SortStrategy {
         }
 
         StringBuilder heapPart = new StringBuilder("Array - heap:   ");
-        for (int i = 0; i < heapSize; i++) {
-            heapPart.append(describe(list.get(i))).append(" ");
+        for (int index = 0; index < heapSize; index++) {
+            heapPart.append(describe(list.get(index))).append(" ");
         }
         System.out.println(heapPart);
 
         StringBuilder sortedPart = new StringBuilder("Array - sorted:");
-        for (int i = heapSize; i < list.size(); i++) {
-            sortedPart.append(" ").append(describe(list.get(i)));
+        for (int index = heapSize; index < list.size(); index++) {
+            sortedPart.append(" ").append(describe(list.get(index)));
         }
         System.out.println(sortedPart);
     }
 
     // ________________________________________________________
 
-    private static String describe(Entity e) {
-        return e.getName() + " (" + e.getPrice() + ")";
+    private static String describe(Entity entity) {
+        return entity.getName() + " (" + entity.getPrice() + ")";
     }
 
     // ________________________________________________________

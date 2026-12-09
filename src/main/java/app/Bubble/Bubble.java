@@ -34,23 +34,23 @@ public class Bubble implements SortStrategy {
 
     // ________________________________________________________
 
-    public static void bubbleSort(ArrayList<Entity> bubbles) {
+    public static void bubbleSort(ArrayList<Entity> list) {
 
         Counter counter = new Counter();
 
         System.out.println("Array without sorted:");
-        bubbles.forEach(System.out::println);
+        list.forEach(System.out::println);
 
-        for (int i = 0; i < bubbles.size() - 1; i++) {
+        for (int pass = 0; pass < list.size() - 1; pass++) {
 
             boolean swapped = false;
 
-            System.out.println("\nPass: " + (i + 1));
+            System.out.println("\nPass: " + (pass + 1));
 
-            for (int j = 0; j < bubbles.size() - 1 - i; j++) {
+            for (int position = 0; position < list.size() - 1 - pass; position++) {
 
-                Entity current = bubbles.get(j);
-                Entity next = bubbles.get(j + 1);
+                Entity current = list.get(position);
+                Entity next = list.get(position + 1);
 
                 System.out.println("Comparing: " + current.getName()
                     + " (" + current.getPrice() + ") and "
@@ -60,15 +60,15 @@ public class Bubble implements SortStrategy {
 
                     System.out.println("Swapping!");
 
-                    counter.swap(bubbles, j, j + 1);
+                    counter.swap(list, position, position + 1);
 
                     swapped = true;
 
                 }
             }
 
-            System.out.println("Array after pass " + (i + 1) + ":");
-            bubbles.forEach(System.out::println);
+            System.out.println("Array after pass " + (pass + 1) + ":");
+            list.forEach(System.out::println);
 
             if (!swapped) {
 

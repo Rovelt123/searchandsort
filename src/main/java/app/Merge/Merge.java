@@ -86,50 +86,50 @@ public class Merge implements SortStrategy {
             int middle,
             int last) {
 
-        int n1 = middle - first + 1;
-        int n2 = last - middle;
+        int leftSize = middle - first + 1;
+        int rightSize = last - middle;
 
-        Entity[] left = new Entity[n1];
-        Entity[] right = new Entity[n2];
+        Entity[] leftHalf = new Entity[leftSize];
+        Entity[] rightHalf = new Entity[rightSize];
 
-        for (int i = 0; i < n1; i++) {
-            left[i] = list.get(first + i);
+        for (int index = 0; index < leftSize; index++) {
+            leftHalf[index] = list.get(first + index);
         }
 
-        for (int j = 0; j < n2; j++) {
-            right[j] = list.get(middle + 1 + j);
+        for (int index = 0; index < rightSize; index++) {
+            rightHalf[index] = list.get(middle + 1 + index);
         }
 
-        int i = 0;
-        int j = 0;
-        int k = first;
+        int leftIndex = 0;
+        int rightIndex = 0;
+        int mergedIndex = first;
 
-        while (i < n1 && j < n2) {
+        while (leftIndex < leftSize && rightIndex < rightSize) {
 
-            if (counter.compare(left[i], right[j]) <= 0) {
+            if (counter.compare(leftHalf[leftIndex], rightHalf[rightIndex]) <= 0) {
 
-                list.set(k, left[i]);
-                i++;
+                list.set(mergedIndex, leftHalf[leftIndex]);
+                leftIndex++;
 
             } else {
 
-                list.set(k, right[j]);
-                j++;
+                list.set(mergedIndex, rightHalf[rightIndex]);
+                rightIndex++;
             }
 
-            k++;
+            mergedIndex++;
         }
 
-        while (i < n1) {
-            list.set(k, left[i]);
-            i++;
-            k++;
+        while (leftIndex < leftSize) {
+            list.set(mergedIndex, leftHalf[leftIndex]);
+            leftIndex++;
+            mergedIndex++;
         }
 
-        while (j < n2) {
-            list.set(k, right[j]);
-            j++;
-            k++;
+        while (rightIndex < rightSize) {
+            list.set(mergedIndex, rightHalf[rightIndex]);
+            rightIndex++;
+            mergedIndex++;
         }
     }
 
@@ -142,11 +142,11 @@ public class Merge implements SortStrategy {
 
         StringBuilder result = new StringBuilder("[");
 
-        for (int i = first; i <= last; i++) {
+        for (int index = first; index <= last; index++) {
 
-            result.append(list.get(i).getName());
+            result.append(list.get(index).getName());
 
-            if (i < last) {
+            if (index < last) {
                 result.append(", ");
             }
         }
