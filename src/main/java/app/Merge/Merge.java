@@ -50,11 +50,7 @@ public class Merge implements SortStrategy {
 
     // ________________________________________________________
 
-    static void mergeSort(
-            ArrayList<Entity> list,
-            int first,
-            int last,
-            int depth) {
+    static void mergeSort(ArrayList<Entity> list, int first, int last, int depth) {
 
         String indent = "  ".repeat(depth);
 
@@ -80,11 +76,7 @@ public class Merge implements SortStrategy {
 
     // ________________________________________________________
 
-    public static void merge(
-            ArrayList<Entity> list,
-            int first,
-            int middle,
-            int last) {
+    public static void merge(ArrayList<Entity> list, int first, int middle, int last) {
 
         int leftSize = middle - first + 1;
         int rightSize = last - middle;
@@ -135,10 +127,7 @@ public class Merge implements SortStrategy {
 
     // ________________________________________________________
 
-    public static String getNames(
-            ArrayList<Entity> list,
-            int first,
-            int last) {
+    public static String getNames(ArrayList<Entity> list, int first, int last) {
 
         StringBuilder result = new StringBuilder("[");
 
